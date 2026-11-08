@@ -67,7 +67,7 @@ const gallery: { image: string; alt: string; wide?: boolean }[] = [1, 2, 3, 4, 5
           <h2 id="walkthrough-title"><Localized en="The implemented result" da="Det implementerede resultat" /></h2>
           <Text as="p" teksttype="p_small_reg" class="m-0"><Localized en="The finished exam project is a responsive website built with Astro, Tailwind CSS, Alpine.js and Supabase. It includes product filtering, product pages and a basket. As a team, we translated the Figma design into responsive layouts and components and validated the experience through testing. I coded half of the website as part of this shared implementation. Payment, order handling and full membership functionality were outside the scope, so the project demonstrates the shopping experience rather than a complete live webshop." da="Det færdige eksamensprojekt er et responsivt website bygget med Astro, Tailwind CSS, Alpine.js og Supabase. Det indeholder produktfiltrering, produktsider og kurv. I teamet omsatte vi Figma-designet til responsive layouts og komponenter og kvalificerede oplevelsen gennem tests. Jeg kodede halvdelen af websitet som en del af den fælles implementering. Betaling, ordrehåndtering og fuld medlemskabsfunktionalitet lå uden for afgrænsningen, så projektet demonstrerer købsoplevelsen frem for en komplet webshop i drift." /></Text>
         </div>
-        <video data-scroll-video src="/video/tusindfryd_vid.mp4" poster="/img/tusindfryds/tusindfryds_1.webp" aria-label="A walkthrough of the Tusindfryd website" muted loop controls playsinline preload="metadata"></video>
+        <video data-viewport-video src="/video/tusindfryd_vid.mp4" poster="/img/tusindfryds/tusindfryds_1.webp" aria-label="A walkthrough of the Tusindfryd website" muted loop controls playsinline preload="none"></video>
       </section>
 
       <section class="case-gallery" aria-label="Images from case">
@@ -84,21 +84,7 @@ const gallery: { image: string; alt: string; wide?: boolean }[] = [1, 2, 3, 4, 5
   </main>
 </MainLayout>
 
-<script>
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      const video = entry.target as HTMLVideoElement;
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.4 && !reducedMotion.matches) {
-        void video.play().catch(() => {});
- } else {
-        video.pause();
- }
- });
- }, { threshold: [0, 0.4] });
-  document.querySelectorAll<HTMLVideoElement>("[data-scroll-video]").forEach((video) => observer.observe(video));
-  document.addEventListener("astro:before-swap", () => observer.disconnect(), { once: true });
-</script>
+
 
 <style>
   .case-page { display: grid; grid-template-columns: 16% minmax(0, 1fr); gap: 24px; padding: 135px 0 90px; font-family: "Geist Mono", monospace; }

@@ -48,7 +48,7 @@ const projects: Project[] = [
     description: "An elective exam project focused on UI design, visual storytelling, and usability through a redesign of Streetcare’s website that reflects the organization’s values.",
     descriptionDa: "En valgfagseksamenscase med fokus på UI-design, visuel storytelling og brugervenlighed gennem et redesign af Streetcares website, der afspejler organisationens værdier.",
     featured: false,
-    video: "/video/streetcare_vid.mp4",
+    video: "/video/streetcare-preview.mp4",
     alt: "Streetcare — project preview",
     href: "/school-projects/streetcare",
   },
@@ -74,7 +74,7 @@ const projects: Project[] = [
             <article class="project">
               <Link href={project.href} variant="image" class="project-image-link" aria-label={`View ${project.title} project`}>
                 {project.video ? (
-                  <video class="project-image" src={project.video} data-viewport-video muted loop playsinline preload="metadata" aria-label={project.alt} />
+                  <video class="project-image" src={project.video} poster="/img/streetcare/streetcare_7.webp" data-viewport-video muted loop playsinline preload="none" aria-label={project.alt} />
                 ) : project.image ? (
                   <img class="project-image" src={project.image} alt={project.alt} />
                 ) : (

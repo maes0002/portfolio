@@ -4,7 +4,7 @@ interface Props {
   image?: string;
   opacity?: number;
 }
-const { video = "/video/bg-video-optimized.mp4", image = "/img/liquid-bg.jpg", opacity = 1 } = Astro.props;
+const { video = "/video/background-web.mp4", image = "/img/liquid-bg.jpg", opacity = 1 } = Astro.props;
 ---
 
 <div class="liquid-background" data-liquid-background data-video={video} aria-hidden="true" style={{ backgroundImage: `url("${image}")`, opacity }}>
@@ -254,6 +254,8 @@ const { video = "/video/bg-video-optimized.mp4", image = "/img/liquid-bg.jpg", o
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!video.getAttribute("src")) video.src = element.dataset.video!;
     video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
     function updatePlayback() {
       video.style.visibility = motion.matches ? "hidden" : "visible";
       if (motion.matches || document.hidden) {
@@ -267,6 +269,8 @@ const { video = "/video/bg-video-optimized.mp4", image = "/img/liquid-bg.jpg", o
       }
     }
     function stopPlayback() {
+      document.removeEventListener("pointerdown", updatePlayback);
+      document.removeEventListener("keydown", updatePlayback);
       document.removeEventListener("visibilitychange", updatePlayback);
       motion.removeEventListener("change", updatePlayback);
       video.pause();
@@ -280,6 +284,8 @@ const { video = "/video/bg-video-optimized.mp4", image = "/img/liquid-bg.jpg", o
       }
     }
     let extraVideo: HTMLVideoElement | null = null;
+    document.addEventListener("pointerdown", updatePlayback);
+    document.addEventListener("keydown", updatePlayback);
     document.addEventListener("visibilitychange", updatePlayback);
     motion.addEventListener("change", updatePlayback);
     updatePlayback();

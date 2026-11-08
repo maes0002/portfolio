@@ -6,15 +6,44 @@
     const videos = [...document.querySelectorAll<HTMLVideoElement>("[data-viewport-video]")];
     const visible = new Set<HTMLVideoElement>();
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let disposed = false;
+    // Set DOM properties too: Safari must see a muted inline player before play().
+    videos.forEach((video) => {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+    });
+    function play(video: HTMLVideoElement) {
+      if (!video.paused || video.ended) return;
+      void video.play().catch((error: DOMException) => {
+        // Keep project links clickable; standalone players get a manual fallback.
+        if (!disposed && error.name === "NotAllowedError" && !video.closest("a")) {
+          video.controls = true;
+        }
+      });
+    }
     function sync() {
       videos.forEach((video) => {
         if (document.hidden || !visible.has(video)) {
           video.pause();
         } else if (!motion.matches) {
-          void video.play().catch(() => {});
+          play(video);
         }
       });
     }
+    // Fetch metadata shortly before a video enters view, rather than fetching
+    // every video's metadata (often at the end of MOV files) on page load.
+    const preloadObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const video = entry.target as HTMLVideoElement;
+        if (video.preload === "none" && video.readyState === 0 && video.paused) {
+          video.preload = "metadata";
+          video.load();
+        }
+        preloadObserver.unobserve(video);
+      });
+    }, { rootMargin: "400px" });
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const video = entry.target as HTMLVideoElement;
@@ -23,11 +52,27 @@
       });
       sync();
     }, { threshold: [0, 0.1] });
-    videos.forEach((video) => observer.observe(video));
+    videos.forEach((video) => {
+      preloadObserver.observe(video);
+      observer.observe(video);
+      video.addEventListener("loadeddata", sync);
+      video.addEventListener("canplay", sync);
+    });
+    // A trusted gesture can unlock playback when Safari blocks autoplay.
+    document.addEventListener("pointerdown", sync);
+    document.addEventListener("keydown", sync);
     document.addEventListener("visibilitychange", sync);
     motion.addEventListener("change", sync);
     cleanup = () => {
+      disposed = true;
+      preloadObserver.disconnect();
       observer.disconnect();
+      document.removeEventListener("pointerdown", sync);
+      document.removeEventListener("keydown", sync);
+      videos.forEach((video) => {
+        video.removeEventListener("loadeddata", sync);
+        video.removeEventListener("canplay", sync);
+      });
       videos.forEach((video) => video.pause());
       document.removeEventListener("visibilitychange", sync);
       motion.removeEventListener("change", sync);
