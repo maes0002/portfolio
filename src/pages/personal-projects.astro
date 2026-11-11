@@ -224,23 +224,37 @@ const projects: PersonalProject[] = [
   [data-layout="4"] .project-figure :global(.project-media) { aspect-ratio: auto; }
   [data-layout="3"] .project-media img,
   [data-layout="4"] .project-media img { height: auto; object-fit: contain; }
-  .instagram-project { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 36px); align-items: start; margin-top: clamp(40px, 6vw, 90px); }
+  .instagram-project { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(100, minmax(0, 1fr)); gap: 0; align-items: start; width: 100%; margin-top: clamp(40px, 6vw, 90px); }
   .instagram-project figure { margin: 0; min-width: 0; }
   .instagram-project img, .instagram-project video { display: block; width: 100%; }
-  .instagram-story { grid-column: 2 / 8; }
+  .instagram-story { grid-column: 22 / 67; }
   .instagram-story video { aspect-ratio: 16 / 9; object-fit: contain; background: #414140; }
-  .instagram-feed { grid-column: 8 / -1; }
+  .instagram-feed { grid-column: 70 / 101; }
   .instagram-feed img { aspect-ratio: 4 / 3; object-fit: contain; }
-  .instagram-copy { grid-column: 4 / 8; margin-block: clamp(28px, 3vw, 48px); }
+  .instagram-copy { grid-column: 29 / 54; margin-block: clamp(40px, 5.3vw, 72px) clamp(48px, 6vw, 80px); }
   .instagram-copy :global(.project-number) { margin: 0 0 28px; }
   .instagram-copy :global(.project-title) { margin: 0 0 10px; text-transform: uppercase; }
   .instagram-copy :global(.project-description) { margin: 0; max-width: 310px; }
-  .instagram-post-overview { grid-column: 1 / 8; }
-  .instagram-posts { grid-column: 8 / 11; }
+  .instagram-post-overview { grid-column: 1 / 47; }
+  .instagram-posts { grid-column: 49 / 70; }
   .instagram-project .instagram-post-track { display: flex; overflow-x: auto; aspect-ratio: 679 / 848; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .instagram-post-track img { height: 100%; }
+  @media (min-width: 641px) {
+    .instagram-story, .instagram-feed { grid-row: 1; }
+    .instagram-feed { position: relative; align-self: stretch; overflow: hidden; }
+    .instagram-feed img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-fit: cover; }
+    .instagram-copy { grid-row: 2; }
+    .instagram-post-overview, .instagram-posts { grid-row: 3; }
+    .instagram-post-overview img { aspect-ratio: 1672 / 941; }
+    .instagram-posts { position: relative; align-self: stretch; }
+    .instagram-posts .project-gallery { position: absolute; inset: 0; }
+    .instagram-project .instagram-post-track { height: 100%; aspect-ratio: auto; }
+    .instagram-post-track img { object-fit: cover; }
+    .instagram-posts .gallery-controls { position: absolute; top: 100%; width: 100%; }
+    .instagram-project { padding-bottom: 33px; }
+  }
   @media (max-width: 640px) {
-    .instagram-project { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 40px; }
+    .instagram-project { grid-template-columns: minmax(0, 1fr); gap: 24px; width: 100%; margin-top: 40px; }
     .instagram-project .instagram-story, .instagram-project .instagram-feed, .instagram-project .instagram-copy, .instagram-project .instagram-post-overview, .instagram-project .instagram-posts { grid-column: 1; }
     .instagram-copy { margin-block: 16px; }
     .instagram-posts { width: min(100%, 310px); }
