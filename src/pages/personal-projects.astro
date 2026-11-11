@@ -125,6 +125,38 @@ const projects: PersonalProject[] = [
               </figure>
             );
           })}
+          {project.number === "02" && (
+            <section class="instagram-project" aria-labelledby="clinique-instagram-title">
+              <figure class="instagram-story">
+                <video src="/video/CH_story.mp4" data-viewport-video muted loop controls playsinline preload="none" aria-label="Clinique Harmonie — Instagram story" />
+              </figure>
+              <figure class="instagram-feed">
+                <img src="/img/clinique/CH_feed.webp" alt="Clinique Harmonie — Instagram profile and feed" loading="lazy" />
+              </figure>
+              <div class="instagram-copy">
+                <Text as="p" teksttype="h2" class="project-number">NO 02.01</Text>
+                <Text as="h3" teksttype="h2" id="clinique-instagram-title" class="project-title">Clinique Harmonie – Instagram</Text>
+                <Text as="p" teksttype="p" class="project-description"><Localized en="A personal social media project focused on creating a more cohesive and engaging visual identity for Clinique Harmonie. Through social media audits, competitor benchmarking, and content research, I developed a visual direction with carefully selected imagery, refined layouts, and a consistent tone of voice. The goal was to strengthen the clinic's online presence while reflecting its calm, personal, and professional atmosphere." da="Et personligt social media-projekt med fokus på at skabe en mere sammenhængende og engagerende visuel identitet for Clinique Harmonie. Gennem analyser af sociale medier, benchmarking af konkurrenter og indholdsresearch udviklede jeg en visuel retning med nøje udvalgte billeder, raffinerede layouts og en konsekvent tone of voice. Målet var at styrke klinikkens online tilstedeværelse og samtidig afspejle dens rolige, personlige og professionelle atmosfære." /></Text>
+              </div>
+              <figure class="instagram-post-overview">
+                <img src="/img/clinique/CH_post.webp" alt="Clinique Harmonie — Instagram carousel concept" loading="lazy" />
+              </figure>
+              <figure class="instagram-posts">
+                <div class="project-gallery" data-gallery>
+                  <div class="gallery-track instagram-post-track" tabindex="0" role="region" aria-label="Clinique Harmonie — Instagram posts">
+                    {Array.from({ length: 5 }, (_, index) => (
+                      <img src={`/img/clinique/CH_post_${index + 1}.webp`} alt={`Clinique Harmonie — Instagram post ${index + 1}`} loading="lazy" draggable="false" />
+                    ))}
+                  </div>
+                  <div class="gallery-controls">
+                    <button type="button" data-direction="-1" aria-label="Forrige billede / Previous image">←</button>
+                    <span class="gallery-count" aria-live="polite" aria-atomic="true">1 / 5</span>
+                    <button type="button" data-direction="1" aria-label="Næste billede / Next image">→</button>
+                  </div>
+                </div>
+              </figure>
+            </section>
+          )}
         </article>
       ))}
     </div>
@@ -192,6 +224,27 @@ const projects: PersonalProject[] = [
   [data-layout="4"] .project-figure :global(.project-media) { aspect-ratio: auto; }
   [data-layout="3"] .project-media img,
   [data-layout="4"] .project-media img { height: auto; object-fit: contain; }
+  .instagram-project { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 36px); align-items: start; margin-top: clamp(40px, 6vw, 90px); }
+  .instagram-project figure { margin: 0; min-width: 0; }
+  .instagram-project img, .instagram-project video { display: block; width: 100%; }
+  .instagram-story { grid-column: 2 / 8; }
+  .instagram-story video { aspect-ratio: 16 / 9; object-fit: contain; background: #414140; }
+  .instagram-feed { grid-column: 8 / -1; }
+  .instagram-feed img { aspect-ratio: 4 / 3; object-fit: contain; }
+  .instagram-copy { grid-column: 4 / 8; margin-block: clamp(28px, 3vw, 48px); }
+  .instagram-copy :global(.project-number) { margin: 0 0 28px; }
+  .instagram-copy :global(.project-title) { margin: 0 0 10px; text-transform: uppercase; }
+  .instagram-copy :global(.project-description) { margin: 0; max-width: 310px; }
+  .instagram-post-overview { grid-column: 1 / 8; }
+  .instagram-posts { grid-column: 8 / 11; }
+  .instagram-project .instagram-post-track { display: flex; overflow-x: auto; aspect-ratio: 679 / 848; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .instagram-post-track img { height: 100%; }
+  @media (max-width: 640px) {
+    .instagram-project { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 40px; }
+    .instagram-project .instagram-story, .instagram-project .instagram-feed, .instagram-project .instagram-copy, .instagram-project .instagram-post-overview, .instagram-project .instagram-posts { grid-column: 1; }
+    .instagram-copy { margin-block: 16px; }
+    .instagram-posts { width: min(100%, 310px); }
+  }
   @media (hover: hover) and (pointer: fine) { :global(a.project-media:hover) img { transform: scale(1.025); } }
   :global(a.project-media:focus-visible) img { transform: scale(1.025); }
   @media (prefers-reduced-motion: reduce) { .project-media img { transition: none; transform: none !important; } }
