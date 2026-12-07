@@ -88,7 +88,7 @@ const projects: PersonalProject[] = [
     </header>
     <div class="personal-projects">
       {projects.map((project, index) => (
-        <article class:list={["personal-project", { "has-media-controls": (project.images[0]?.slides?.length ?? 0) > 1 }]} data-layout={index + 1} aria-labelledby={`personal-project-${project.number}`}>
+        <article class:list={["personal-project", { "has-media-controls": (project.images[0]?.slides?.length ?? 0) > 1 }]} style={project.number === "02" ? "display: none" : undefined} data-layout={index + 1} aria-labelledby={`personal-project-${project.number}`}>
           <div class="project-copy">
             <div>
               <Text as="p" teksttype="h2" class="project-number">NO {project.number}.</Text>
